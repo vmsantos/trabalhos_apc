@@ -21,7 +21,11 @@
          pal[c1 - 'a'][1] = '\0';
      }
      arq = fopen("palavras.txt", "r");
-     while(fscanf(arq, "%s", palavra) == 1){
+     if(arq == NULL){
+         printf("Nao foi possivel abrir palavras.txt\n");
+         return 1;
+     }
+     while(fscanf(arq, "%30s", palavra) == 1){
          ind = existe(palavra, pal);
          printf("%s -> %d\n", palavra, ind);
      }
@@ -35,4 +39,5 @@
              return i + 1;
          }
      }
+     return 0; // fora da tabela; sem este return, o valor devolvido era indefinido
  }
