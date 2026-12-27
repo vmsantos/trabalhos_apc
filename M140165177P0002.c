@@ -39,7 +39,17 @@ int main(void){
                 return 0;
         }
 
-        if (((v2y - v1y)/(v2x - v1x)) == ((v3y - v1y)/(v3x - v1x)))
+        /*
+         * Vertices colineares nao formam paralelogramo. Comparar os coeficientes
+         * angulares com == falhava em coordenadas decimais: 0.1 nao tem
+         * representacao binaria exata, e as duas divisoes davam resultados
+         * quase iguais. O produto vetorial vale zero quando os vertices sao
+         * colineares e aqui e comparado com uma tolerancia.
+         */
+        long double prod1 = (v2x - v1x)*(v3y - v1y);
+        long double prod2 = (v2y - v1y)*(v3x - v1x);
+
+        if (fabsl(prod1 - prod2) <= 1e-12L*(fabsl(prod1) + fabsl(prod2)))
         {
                 printf("Nao forma paralelogramo\n");
                 return 0;
