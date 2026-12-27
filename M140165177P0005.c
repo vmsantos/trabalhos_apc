@@ -13,7 +13,9 @@
 int main() {
         int n;
         printf("Digite a quantidade de cocos: ");
-        scanf("%d", &n);
+        /* sem testar o retorno do scanf, uma letra na entrada deixava n
+         * inalterado e o laco se repetia para sempre */
+        if (scanf("%d", &n) != 1) n = 0;
         while(n > 0) {
                 printf("%d cocos, ", n);
                 int sol = 0, i, j;
@@ -35,7 +37,7 @@ int main() {
                         printf("sem solucao\n");
                 }
                 printf("Digite a quantidade de cocos: ");
-                scanf("%d", &n);
+                if (scanf("%d", &n) != 1) n = 0;
         }
         printf("fim de programa\n");
         return 0;

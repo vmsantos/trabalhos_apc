@@ -8,14 +8,16 @@
  */
 
 #include <stdio.h>
-#include <math.h>
+#include <stdlib.h>
 
 int main() {
         long long int posicao = 0, comando, um = 0, dois = 0, qtd1, qtd2;
 
         printf("Digite os comandos do veiculo:\n");
 
-        scanf("%lld", &comando);
+        /* scanf devolve quantos valores leu; sem esse teste, uma letra ou o fim
+         * da entrada deixavam comando inalterado e o laco nao terminava. */
+        if (scanf("%lld", &comando) != 1) comando = 0;
         while(comando != 0) {
                 if ((comando == 1) || (comando == -1) || (comando == 2) || (comando == -2)) {
                         posicao += comando;
@@ -26,7 +28,7 @@ int main() {
                                 dois += comando/2;
                         }
                 }
-                scanf("%lld", &comando);
+                if (scanf("%lld", &comando) != 1) comando = 0;
         }
         if (posicao == 0) {
                 printf("Viagem terminada: veiculo na base\n");
@@ -34,9 +36,9 @@ int main() {
         }
         printf("Piloto automatico ligado\n");
 
-        qtd1 = fabs(um);
-        qtd2 = fabs(dois);
-        for (size_t i = 0; i < qtd1; i++) {
+        qtd1 = llabs(um);
+        qtd2 = llabs(dois);
+        for (long long int i = 0; i < qtd1; i++) {
                 if (um > 0) {
                         printf("-1\n");
                 }
@@ -44,7 +46,7 @@ int main() {
                         printf("1\n");
                 }
         }
-        for (size_t i = 0; i < qtd2; i++) {
+        for (long long int i = 0; i < qtd2; i++) {
                 if (dois > 0) {
                         printf("-2\n");
                 }
