@@ -4,7 +4,11 @@ int main(void) {
 
         long long unsigned int n;
         printf("Digite um número natural qualquer para transformarmos em 1.\n");
-        scanf("%llu", &n);     // pega um número n
+        // 0 é par e 0 / 2 = 0: com n = 0 o laço nunca chegaria a 1
+        if (scanf("%llu", &n) != 1 || n == 0) {     // pega um número n
+                printf("Digite um número maior que 0.\n");
+                return 1;
+        }
         if(n != 1) {
                 do {
                         if (n % 2 == 0) {     // verifica se n é par

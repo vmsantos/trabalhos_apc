@@ -14,8 +14,9 @@ int n;
 
 int main(void) {
   scanf("%d", &n);
-  for (size_t i = 1; i < n; i++) {
-    printf("%lu\n", n % i);
+  // size_t nao tem sinal: comparado com ele, n negativo virava um numero enorme
+  for (int i = 1; i < n; i++) {
+    printf("%d\n", n % i);
   }
   return 0;
 }

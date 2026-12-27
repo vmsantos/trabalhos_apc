@@ -4,11 +4,12 @@
 
 int main(void) {
         long long unsigned int n;
+        long long int lido;
 begin:
         printf("Escolha um número natural qualquer.\nCaso insira um número negativo, usaremos o valor absoluto dele.\nNão escolha um número muito grande.\nPara parar o programa, pressione ctrl+c\n\n");
 get:
-        scanf("%llu", &n);
-        n = abs(n);
+        if (scanf("%lld", &lido) != 1) return 0; //sem isso, uma letra na entrada fazia o programa repetir para sempre
+        n = llabs(lido); //o valor absoluto é tirado no tipo com sinal: um unsigned nunca é negativo
 
 
         if (n > 1000000) {

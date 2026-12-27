@@ -1,9 +1,11 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <limits.h>
 
 int main(){
-int CurrentN, SmallestN = 999999, GreatestN = -999999, n;
+// partindo de 999999 e -999999, numeros fora dessa faixa nao eram considerados
+int CurrentN, SmallestN = INT_MAX, GreatestN = INT_MIN, n;
   while (scanf("%d", &CurrentN) == 1) {
     n = CurrentN;
     if (n == 0) {
